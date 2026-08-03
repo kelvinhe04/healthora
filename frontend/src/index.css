@@ -177,6 +177,14 @@ html.theme-transition *:after {
 /* ─── Root layout ────────────────────────────────────────────────────────────── */
 #root {
   min-height: 100vh;
+}
+
+/* `overflow-x` lives on `html` (which propagates to the viewport) instead of `#root`: setting it
+   on `#root` computes `overflow-y: auto` on that element too (CSS spec), turning it into a scroll
+   container with no bounded height. That silently breaks `position: sticky` for every descendant
+   (e.g. the admin Sidebar, #322) because the browser anchors sticky positioning to that ancestor
+   instead of the real (document-level) scroller. */
+html {
   overflow-x: clip;
 }
 
