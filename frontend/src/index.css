@@ -175,17 +175,11 @@ html.theme-transition *:after {
 }
 
 /* ─── Root layout ────────────────────────────────────────────────────────────── */
+/* No overflow-x here: it already lives on `body` alone in routes/__root.tsx's inline <style> (see
+   the comment there for why `html` must stay 'visible' - position: sticky, #322). Setting it again
+   here on `#root` or `html` would re-create that same ancestor and break sticky again. */
 #root {
   min-height: 100vh;
-}
-
-/* `overflow-x` lives on `html` (which propagates to the viewport) instead of `#root`: setting it
-   on `#root` computes `overflow-y: auto` on that element too (CSS spec), turning it into a scroll
-   container with no bounded height. That silently breaks `position: sticky` for every descendant
-   (e.g. the admin Sidebar, #322) because the browser anchors sticky positioning to that ancestor
-   instead of the real (document-level) scroller. */
-html {
-  overflow-x: clip;
 }
 
 /* Responsive storefront helpers (HU-088) */
