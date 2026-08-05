@@ -1320,6 +1320,7 @@ export function Sidebar({
         position: "sticky",
         top: 0,
         height: "100vh",
+        overflowY: "auto",
         // `position: sticky` creates its own stacking context, so the notification dropdown's
         // zIndex:90 only wins *inside* this aside - without an explicit zIndex here the whole
         // sidebar (dropdown included) paints below the static main content next to it, which
@@ -1450,7 +1451,7 @@ export function Sidebar({
           </button>
         ))}
       </nav>
-      <div style={{ marginTop: "auto" }}>
+      <div style={{ marginTop: "auto", paddingTop: 16 }}>
         <button
           onClick={toggleTheme}
           style={{
