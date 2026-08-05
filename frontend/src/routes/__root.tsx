@@ -111,7 +111,12 @@ function RootDocument({ children }: { children: ReactNode }) {
           }
           * { box-sizing: border-box; }
           html, body { margin: 0; padding: 0; background: var(--cream); color: var(--ink); font-family: 'Geist', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
-          html, body { overflow-x: hidden; }
+          /* Only body gets overflow-x set (not html): per the CSS overflow-propagation spec, a
+             non-visible overflow on body propagates to the viewport as long as html itself stays
+             'visible'. Setting it on both turns html into a *real* ancestor box with non-visible
+             overflow - one with no bounded height, so it never actually scrolls itself - which
+             silently breaks position: sticky for every descendant (e.g. the admin Sidebar, #322). */
+          body { overflow-x: hidden; }
           h1, h2, h3, h4 { margin: 0; }
           button { font-family: inherit; }
           a { color: inherit; }

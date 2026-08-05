@@ -175,9 +175,11 @@ html.theme-transition *:after {
 }
 
 /* ─── Root layout ────────────────────────────────────────────────────────────── */
+/* No overflow-x here: it already lives on `body` alone in routes/__root.tsx's inline <style> (see
+   the comment there for why `html` must stay 'visible' - position: sticky, #322). Setting it again
+   here on `#root` or `html` would re-create that same ancestor and break sticky again. */
 #root {
   min-height: 100vh;
-  overflow-x: clip;
 }
 
 /* Responsive storefront helpers (HU-088) */
