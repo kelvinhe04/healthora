@@ -13,7 +13,7 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
@@ -27,7 +27,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
@@ -46,7 +46,7 @@ jobs:
     # VITE_STRIPE_PUBLISHABLE_KEY (no sensible, pero no está como variable todavía),
     # MCP_SERVICE_TOKEN. VITE_CLERK_PUBLISHABLE_KEY ya existe como variable del repo.
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
@@ -69,7 +69,7 @@ jobs:
           MCP_SERVICE_TOKEN: ${{ secrets.MCP_SERVICE_TOKEN }}
           FRONTEND_URL: http://localhost:5173
           APP_ENV: staging
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
